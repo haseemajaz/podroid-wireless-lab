@@ -1,0 +1,16 @@
+services:
+  alpine-xfce-guest:
+    build:
+      context: ..
+      dockerfile: guest-simulation/Dockerfile.alpine-xfce
+    image: podroid-wireless-lab/alpine-xfce-guest:simulated
+    container_name: podroid-alpine-xfce-simulated
+    ports:
+      # Localhost only. VNC in this simulation has no password.
+      - "127.0.0.1:6080:6080"
+      - "127.0.0.1:5900:5900"
+    environment:
+      RESOLUTION: "1280x720x24"
+    volumes:
+      - ../simulated-output:/workspace/simulated-output
+    restart: "no"

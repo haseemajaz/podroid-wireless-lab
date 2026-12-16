@@ -1,0 +1,49 @@
+# Simulated Podroid guest: Alpine Linux plus Xfce, without Android.
+# This simulates the Linux desktop layer only. It does not prove Podroid,
+# Android, USB passthrough, or monitor mode on a physical phone.
+FROM alpine:3.22
+
+ENV DISPLAY=:0 \
+    HOME=/home/lab \
+    RESOLUTION=1280x720x24 \
+    VNC_PORT=5900 \
+    NOVNC_PORT=6080
+
+RUN apk add --no-cache \
+      adwaita-icon-theme \
+      bash \
+      ca-certificates \
+      curl \
+      dbus-x11 \
+      font-dejavu \
+      git \
+      mousepad \
+      novnc \
+      python3 \
+      py3-pip \
+      supervisor \
+      tigervnc \
+      x11vnc \
+      xfce4 \
+      xfce4-terminal \
+      xvfb \
+    && pip3 install --no-cache-dir --break-system-packages websockify \
+    && adduser -D -h /home/lab lab \
+    && mkdir -p /home/lab/.config /workspace /tmp/.X11-unix \
+    && chmod 1777 /tmp/.X11-unix \
+    && chown -R lab:lab /home/lab /workspace
+
+WORKDIR /workspace
+COPY wifi_audit.py simulator.py ./
+COPY examples ./examples
+COPY docs ./docs
+COPY guest-simulation/entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY guest-simulation/check-guest.sh /usr/local/bin/check-guest.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/check-guest.sh \
+    && chown -R lab:lab /workspace
+
+USER lab
+EXPOSE 5900 6080
+HEALTHCHECK --interval=10s --timeout=3s --start-period=20s --retries=5 \
+  CMD curl -fsS "http://127.0.0.1:${NOVNC_PORT}/vnc.html" >/dev/null || exit 1
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
