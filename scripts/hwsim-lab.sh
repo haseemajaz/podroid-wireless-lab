@@ -52,9 +52,9 @@ case "$cmd" in
     cat <<'EOF'
 mac80211_hwsim virtual radio plan
 
-1. Run ./scripts/hwsim-lab.sh check
+1. Run sh scripts/hwsim-lab.sh check
 2. On your own Linux VM, load three virtual radios:
-   HWSIM_LAB_CONFIRM=own-lab ./scripts/hwsim-lab.sh load
+   HWSIM_LAB_CONFIRM=own-lab sh scripts/hwsim-lab.sh load
 3. Confirm interface names with: iw dev
 4. Start the lab access point in one terminal:
    sudo hostapd examples/hwsim/hostapd-wpa2.conf
@@ -62,7 +62,7 @@ mac80211_hwsim virtual radio plan
    sudo wpa_supplicant -Dnl80211 -iwlan1 -c examples/hwsim/wpa_supplicant-lab.conf
 6. Add a monitor interface on the third radio and capture simulated frames.
 7. Stop hostapd and wpa_supplicant, then unload:
-   HWSIM_LAB_CONFIRM=own-lab ./scripts/hwsim-lab.sh unload
+   HWSIM_LAB_CONFIRM=own-lab sh scripts/hwsim-lab.sh unload
 
 This simulates the Wi-Fi protocol stack only. It does not prove a real
 adapter, Podroid, USB passthrough, or a physical phone.
