@@ -31,8 +31,8 @@ docker compose -f guest-simulation/docker-compose.yml up --build
 Simulate Wi-Fi radios on a suitable Linux VM:
 
 ```bash
-./scripts/hwsim-lab.sh check
-./scripts/hwsim-lab.sh plan
+sh scripts/hwsim-lab.sh check
+sh scripts/hwsim-lab.sh plan
 ```
 
 Example output is generated from synthetic lab data in `examples/lab-scan-01.csv`. No real network data is included.
