@@ -1,0 +1,54 @@
+name: Test and simulate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check shell scripts
+        run: |
+          sh -n guest-simulation/entrypoint.sh
+          sh -n guest-simulation/check-guest.sh
+          sh -n scripts/hwsim-lab.sh
+          ./scripts/hwsim-lab.sh plan
+      - name: Generate simulated lab output
+        run: python3 simulator.py --scenario small-office --out-dir simulated-output
+      - name: Upload simulated dashboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulated-podroid-wireless-lab
+          path: simulated-output/
+
+  alpine-xfce-guest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Alpine Xfce guest simulation
+        run: docker build -f guest-simulation/Dockerfile.alpine-xfce -t podroid-wireless-lab/alpine-xfce-guest:simulated .
+      - name: Check guest tools
+        run: docker run --rm --entrypoint check-guest.sh podroid-wireless-lab/alpine-xfce-guest:simulated
+      - name: Smoke test noVNC
+        run: |
+          docker run -d --name podroid-guest-simulated -p 127.0.0.1:6080:6080 podroid-wireless-lab/alpine-xfce-guest:simulated
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:6080/vnc.html >/dev/null; then
+              echo "noVNC is responding"
+              docker logs podroid-guest-simulated
+              docker stop podroid-guest-simulated
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs podroid-guest-simulated
+          docker stop podroid-guest-simulated || true
+          exit 1
