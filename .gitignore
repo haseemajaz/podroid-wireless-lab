@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+report.md
+*.csv
+!examples/lab-scan-01.csv
+simulated-output/
