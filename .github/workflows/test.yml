@@ -19,7 +19,7 @@ jobs:
           sh -n guest-simulation/entrypoint.sh
           sh -n guest-simulation/check-guest.sh
           sh -n scripts/hwsim-lab.sh
-          ./scripts/hwsim-lab.sh plan
+          sh scripts/hwsim-lab.sh plan
       - name: Generate simulated lab output
         run: python3 simulator.py --scenario small-office --out-dir simulated-output
       - name: Upload simulated dashboard
