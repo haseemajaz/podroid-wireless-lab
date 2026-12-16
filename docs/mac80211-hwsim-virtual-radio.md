@@ -22,8 +22,8 @@ This is a protocol simulation. It does not simulate radio range, noise, antennas
 Check first:
 
 ```bash
-./scripts/hwsim-lab.sh check
-./scripts/hwsim-lab.sh plan
+sh scripts/hwsim-lab.sh check
+sh scripts/hwsim-lab.sh plan
 ```
 
 The check command only reports what is available. It does not load modules or change interfaces.
