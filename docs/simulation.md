@@ -56,8 +56,8 @@ Good for:
 See [mac80211_hwsim virtual radio guide](mac80211-hwsim-virtual-radio.md), the configs in `examples/hwsim/`, and the safe helper:
 
 ```bash
-./scripts/hwsim-lab.sh check
-./scripts/hwsim-lab.sh plan
+sh scripts/hwsim-lab.sh check
+sh scripts/hwsim-lab.sh plan
 ```
 
 On a suitable Linux host, `mac80211_hwsim` can simulate IEEE 802.11 radios in software. With hostapd and wpa_supplicant, one virtual radio can act as an access point and another as a station. A monitor interface can observe frames in the simulated radio space.
