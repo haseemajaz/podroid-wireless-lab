@@ -1,0 +1,8 @@
+BSSID, First time seen, Last time seen, channel, Speed, Privacy, Cipher, Authentication, Power, # beacons, # IV, LAN IP, ID-length, ESSID, Key
+02:00:00:00:01:01, 2026-12-17 03:40:00, 2026-12-17 03:40:20, 6, 130, WPA2, CCMP, PSK, -42, 20, 0, 0.0.0.0, 12, Tetra-Lab-5G,
+02:00:00:00:01:02, 2026-12-17 03:40:00, 2026-12-17 03:40:20, 6, 54, OPN, , , -61, 18, 0, 0.0.0.0, 14, Tetra-Lab-Guest,
+02:00:00:00:01:03, 2026-12-17 03:40:00, 2026-12-17 03:40:20, 11, 54, WPA, TKIP, PSK, -73, 15, 0, 0.0.0.0, 13, Old-Lab-Router,
+
+Station MAC, First time seen, Last time seen, Power, # packets, BSSID, Probed ESSIDs
+02:00:00:00:02:01, 2026-12-17 03:40:01, 2026-12-17 03:40:19, -48, 42, 02:00:00:00:01:01, Tetra-Lab-5G
+02:00:00:00:02:02, 2026-12-17 03:40:02, 2026-12-17 03:40:18, -66, 9, (not associated),
